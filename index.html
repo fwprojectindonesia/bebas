@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Matematika - Geometri</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#2193b0,#6dd5ed);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+width:800px;
+max-width:100%;
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#1565c0;
+}
+
+#progress{
+margin-bottom:20px;
+font-weight:bold;
+color:#555;
+}
+
+#question{
+font-size:22px;
+margin-bottom:20px;
+font-weight:bold;
+}
+
+.option{
+display:block;
+background:#f3f3f3;
+padding:15px;
+margin:10px 0;
+border-radius:8px;
+cursor:pointer;
+transition:.3s;
+}
+
+.option:hover{
+background:#d6ecff;
+}
+
+.option input{
+margin-right:10px;
+}
+
+button{
+padding:12px 25px;
+margin-top:20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+background:#1565c0;
+color:white;
+margin-right:10px;
+}
+
+button:hover{
+background:#0d47a1;
+}
+
+#result{
+margin-top:25px;
+padding:20px;
+background:#e8f5e9;
+border-radius:10px;
+display:none;
+}
+
+.correct{
+color:green;
+font-weight:bold;
+}
+
+.wrong{
+color:red;
+font-weight:bold;
+}
+
+.explanation{
+margin-top:15px;
+padding:15px;
+background:#fff8dc;
+border-left:5px solid orange;
+}
+
+#score{
+font-size:25px;
+text-align:center;
+font-weight:bold;
+color:#1565c0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>KUIS GEOMETRI</h1>
+
+<div id="progress"></div>
+
+<div id="question"></div>
+
+<div id="options"></div>
+
+<button onclick="prevQuestion()">⬅ Sebelumnya</button>
+<button onclick="nextQuestion()">Selanjutnya ➡</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const quiz=[
+
+{
+question:"1. Jumlah sudut dalam segitiga adalah...",
+options:["90°","180°","270°","360°"],
+answer:1,
+explanation:"Jumlah seluruh sudut dalam segitiga selalu 180°."
+},
+
+{
+question:"2. Luas persegi dengan sisi 9 cm adalah...",
+options:["72","81","90","99"],
+answer:1,
+explanation:"Luas persegi = sisi × sisi = 9 × 9 = 81 cm²."
+},
+
+{
+question:"3. Keliling persegi panjang panjang 12 cm dan lebar 6 cm adalah...",
+options:["30","32","36","40"],
+answer:2,
+explanation:"Keliling = 2 × (12 + 6) = 36 cm."
+},
+
+{
+question:"4. Luas segitiga dengan alas 10 cm dan tinggi 8 cm adalah...",
+options:["20","30","40","50"],
+answer:2,
+explanation:"Luas = 1/2 × alas × tinggi = 1/2 ×10×8 = 40 cm²."
+},
+
+{
+question:"5. Keliling lingkaran berjari-jari 7 cm (π=22/7) adalah...",
+options:["44","48","50","54"],
+answer:0,
+explanation:"Keliling = 2πr = 2×22/7×7 = 44 cm."
+},
+
+{
+question:"6. Luas lingkaran berjari-jari 7 cm adalah...",
+options:["154","144","164","176"],
+answer:0,
+explanation:"Luas = πr² = 22/7 ×49 = 154 cm²."
+},
+
+{
+question:"7. Kubus memiliki berapa rusuk?",
+options:["8","10","12","14"],
+answer:2,
+explanation:"Kubus mempunyai 12 rusuk."
+},
+
+{
+question:"8. Balok memiliki berapa titik sudut?",
+options:["6","8","10","12"],
+answer:1,
+explanation:"Balok mempunyai 8 titik sudut."
+},
+
+{
+question:"9. Volume kubus dengan sisi 5 cm adalah...",
+options:["100","125","150","200"],
+answer:1,
+explanation:"Volume = s³ = 5³ = 125 cm³."
+},
+
+{
+question:"10. Volume balok panjang 8 cm, lebar 4 cm, tinggi 5 cm adalah...",
+options:["120","140","150","160"],
+answer:3,
+explanation:"Volume = p × l × t = 8 ×4×5 = 160 cm³."
+}
+
+];
+
+let current=0;
+let userAnswer=new Array(quiz.length).fill(null);
+
+function loadQuestion(){
+
+document.getElementById("progress").innerHTML=
+"Soal "+(current+1)+" dari "+quiz.length;
+
+document.getElementById("question").innerHTML=
+quiz[current].question;
+
+let html="";
+
+quiz[current].options.forEach((opt,index)=>{
+
+html+=`
+<label class="option">
+<input type="radio" name="answer"
+${userAnswer[current]==index?"checked":""}
+onclick="userAnswer[${current}]=${index}">
+${opt}
+</label>
+`;
+
+});
+
+document.getElementById("options").innerHTML=html;
+
+document.getElementById("result").style.display="none";
+
+}
+
+function nextQuestion(){
+
+if(current<quiz.length-1){
+
+current++;
+loadQuestion();
+
+}else{
+
+finishQuiz();
+
+}
+
+}
+
+function prevQuestion(){
+
+if(current>0){
+
+current--;
+loadQuestion();
+
+}
+
+}
+
+function finishQuiz(){
+
+let score=0;
+
+let html="<h2 id='score'>HASIL KUIS</h2>";
+
+quiz.forEach((q,i)=>{
+
+let benar=userAnswer[i]==q.answer;
+
+if(benar)score+=10;
+
+html+="<hr>";
+
+html+="<h3>"+q.question+"</h3>";
+
+html+="<p>Jawaban Anda : <b>"+(userAnswer[i]!=null?q.options[userAnswer[i]]:"Belum dijawab")+"</b></p>";
+
+html+="<p>Jawaban Benar : <span class='correct'>"+q.options[q.answer]+"</span></p>";
+
+html+="<p>"+(benar?"<span class='correct'>✔ Benar</span>":"<span class='wrong'>✘ Salah</span>")+"</p>";
+
+html+="<div class='explanation'><b>Pembahasan:</b><br>"+q.explanation+"</div>";
+
+});
+
+html+="<hr>";
+
+html+="<h2 id='score'>Nilai Anda : "+score+" / 100</h2>";
+
+html+="<center><button onclick='location.reload()'>Ulangi Kuis</button></center>";
+
+document.getElementById("question").innerHTML="";
+
+document.getElementById("options").innerHTML="";
+
+document.getElementById("progress").innerHTML="";
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").innerHTML=html;
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
